@@ -1,65 +1,39 @@
-# 💰 MoneyMap — Personal Finance Management System
+# 💰 MoneyMap – Personal Finance Management System
 
-MoneyMap is a full-stack web application designed to help users manage their income, expenses, and monthly budgets.
+MoneyMap is a full-stack web application that helps users manage their income, expenses, and monthly budgets through an interactive financial dashboard.
 
-This project is developed as part of our **Database Management System (DBMS)** coursework.
-
-## 🚀 Features (Version 1)
-
+## 🚀 Features
 - User Registration and Login
-- Income and Expense Management
-- Add, View, Edit, and Delete Transactions
+- Income and Expense Tracking
 - Monthly Budget Management
 - Category-wise Budget Tracking
 - Interactive Financial Dashboard
-- Income vs Expenses Chart
-- Category-wise Spending Visualization
+- Income vs Expenses Charts
+- Spending Analytics
 
 ## 🛠️ Tech Stack
-
-**Frontend:** React.js, Vite, CSS
-
-**Backend:** Node.js, Express.js
-
-**Database:** MySQL
-
-**Other Technologies:** Recharts, bcrypt, Git & GitHub
+- **Frontend:** React.js, Vite, CSS
+- **Backend:** Node.js, Express.js
+- **Database:** MySQL
+- **Charts:** Recharts
 
 ## 👨‍💻 Contributors
 
-### Shaheed Patvekar
-**Backend Development & Database Integration**
+### Sarthak Joshi – Frontend Developer
+- Developed the frontend using React.js.
+- Designed UI components and dashboard.
+- Implemented application pages and analytics interfaces.
 
-GitHub: [patvekarshahid54-web](https://github.com/patvekarshahid54-web)
+### Shaheed Patvekar – Backend Developer
+- Developed backend using Node.js and Express.js.
+- Integrated MySQL database.
+- Developed REST APIs and authentication.
+- Implemented CRUD operations.
 
-- Backend development using Node.js and Express.js
-- MySQL database integration
-- REST API development
-- Authentication and CRUD operations
-- Frontend-backend integration
+## ⚙️ Setup
 
-### Sarthak
-**Frontend Development & UI/UX Design**
-
-GitHub: [sarthaksj37-code](https://github.com/sarthaksj37-code)
-
-- Frontend development using React.js
-- UI/UX design
-- Dashboard and page layouts
-- Reusable components and styling
-
-## 🔮 Future Enhancements (Version 2)
-
-- Split Expenses with Friends
-- Advanced Financial Analytics
-- Additional features and improvements
-
-## 📌 Project Status
-
-**MoneyMap V1 — Core Features Implemented**
-
-Split Expenses and Advanced Analytics are planned for Version 2.
-
----
-
-**Developed by Shaheed Patvekar & Sarthak**
+**Frontend:**
+```bash
+cd Frontend
+npm install
+npm run dev
