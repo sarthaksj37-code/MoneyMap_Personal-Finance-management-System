@@ -1,0 +1,541 @@
+/* ─── Analytics Layout ──────────────────────────────────────────────────────── */
+.analytics-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-light);
+}
+
+.analytics-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.header-titles h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.header-titles p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.analytics-content {
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+}
+
+/* ─── Top Filter Row ─────────────────────────────────────────────────────────── */
+.analytics-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2px;
+}
+
+.filter-overview-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.overview-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 0.06em;
+}
+
+.overview-period {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-top: 2px;
+}
+
+.date-range-pills {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+  box-shadow: var(--shadow-sm);
+}
+
+.date-pill {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  color: var(--text-muted);
+  background: transparent;
+  transition: all 0.15s ease;
+  border: none;
+}
+
+.date-pill:hover:not(.active) {
+  color: var(--text-dark);
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.date-pill.active {
+  background-color: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(107, 70, 255, 0.25);
+}
+
+/* ─── 4 KPI Summary Cards ────────────────────────────────────────────────────── */
+.analytics-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.kpi-card {
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid #F3F4F6;
+  background-color: var(--white);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kpi-card-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.kpi-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-spent {
+  background-color: #FEE2E2;
+  color: #EF4444;
+}
+
+.icon-income {
+  background-color: #DCFCE7;
+  color: #10B981;
+}
+
+.icon-savings {
+  background-color: #F3E8FF;
+  color: #8B5CF6;
+}
+
+.icon-daily {
+  background-color: #E0F2FE;
+  color: #0284C7;
+}
+
+.kpi-amount {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 12px 0 6px;
+  letter-spacing: -0.4px;
+}
+
+.kpi-subtext {
+  font-size: 12px;
+  color: #9CA3AF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trend-positive {
+  color: #10B981;
+  font-weight: 500;
+}
+
+/* ─── Grid Pairs (Charts & Lists) ────────────────────────────────────────────── */
+.analytics-charts-grid,
+.analytics-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.62fr 1fr;
+  gap: 18px;
+}
+
+.chart-card-large,
+.chart-card-donut,
+.bar-chart-card,
+.highest-expenses-card {
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid #F3F4F6;
+  background-color: var(--white);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.chart-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.chart-subtitle {
+  font-size: 12px;
+  color: #9CA3AF;
+}
+
+.chart-period-total {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.period-total-label {
+  font-size: 12px;
+  color: #9CA3AF;
+}
+
+.period-total-amount {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.chart-wrapper {
+  flex: 1;
+  width: 100%;
+}
+
+/* ─── Donut Chart Layout ─────────────────────────────────────────────────────── */
+.donut-content-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.donut-chart-container {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center-info {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.donut-center-label {
+  font-size: 11px;
+  color: #9CA3AF;
+  font-weight: 500;
+}
+
+.donut-center-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-top: 1px;
+}
+
+.category-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+
+.category-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.cat-legend-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cat-name {
+  color: #374151;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-legend-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cat-amount {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.cat-pct {
+  font-size: 11px;
+  color: #9CA3AF;
+  width: 26px;
+  text-align: right;
+}
+
+/* ─── Bar Chart Legend ───────────────────────────────────────────────────────── */
+.bar-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* ─── Highest Expenses Card ──────────────────────────────────────────────────── */
+.view-expenses-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+  transition: opacity 0.15s ease;
+}
+
+.view-expenses-link:hover {
+  opacity: 0.85;
+}
+
+.highest-expenses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  justify-content: space-around;
+}
+
+.highest-expense-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.expense-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.expense-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.expense-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.expense-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.expense-meta {
+  font-size: 11.5px;
+  color: #9CA3AF;
+}
+
+.expense-amount {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+/* ─── Custom Tooltip ─────────────────────────────────────────────────────────── */
+.analytics-tooltip {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+}
+
+.tooltip-label {
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.tooltip-value {
+  font-weight: 500;
+}
+
+/* ─── Responsive Media Queries ───────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .analytics-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .analytics-charts-grid,
+  .analytics-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .analytics-header {
+    padding: 16px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .analytics-header .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .analytics-header .search-bar {
+    flex: 1;
+  }
+
+  .analytics-content {
+    padding: 16px 20px;
+    gap: 16px;
+  }
+
+  .analytics-filter-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .date-range-pills {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .date-pill {
+    flex: 1;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  .analytics-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .donut-content-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .donut-chart-container {
+    margin: 0 auto;
+  }
+
+  .category-legend-list {
+    width: 100%;
+  }
+}

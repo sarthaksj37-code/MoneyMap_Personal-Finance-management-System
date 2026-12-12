@@ -1,0 +1,789 @@
+/* ─── Layout ─────────────────────────────────────────────────────────────────── */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-light);
+}
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.header-greeting h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.header-greeting p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 8px 16px;
+  width: 260px;
+}
+
+.search-icon {
+  color: var(--text-muted);
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  color: var(--text-dark);
+}
+
+.search-bar input::placeholder {
+  color: var(--text-muted);
+}
+
+.notification-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dark);
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.notification-btn:hover {
+  background-color: var(--border);
+}
+
+.notification-btn .badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  background-color: var(--warning);
+  border-radius: 50%;
+  border: 2px solid var(--white);
+}
+
+.add-btn {
+  border-radius: 24px;
+  gap: 6px;
+  padding: 9px 18px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ─── Content Area ───────────────────────────────────────────────────────────── */
+.dashboard-content {
+  padding: 24px 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* ─── Summary Cards ──────────────────────────────────────────────────────────── */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.summary-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.balance-icon  { background-color: rgba(107, 70, 255, 0.1); color: var(--primary); }
+.income-icon   { background-color: rgba(16, 185, 129, 0.1); color: var(--success); }
+.expense-icon  { background-color: rgba(239, 68, 68, 0.1);  color: var(--danger);  }
+.savings-icon  { background-color: rgba(59, 130, 246, 0.1); color: #3B82F6;        }
+
+.summary-title {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.summary-amount {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+
+.summary-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.badge-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--success);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.badge-down {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* ─── Monthly Spending Card ──────────────────────────────────────────────────── */
+.spending-card {
+  padding: 20px 24px;
+  background-color: #F5F3FF;       /* soft lavender tint */
+  border: 1px solid #DDD6FE;       /* subtle purple border */
+}
+
+.spending-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+
+.spending-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.spending-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7C3AED;                  /* purple label */
+  letter-spacing: 0.7px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.spending-amount {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.spending-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.spending-sub strong {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.spending-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.spending-remaining {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: 6px;
+}
+
+.spending-bar-bg {
+  width: 100%;
+  height: 8px;
+  background-color: #DDD6FE;       /* lavender track — visible on the card bg */
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.spending-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6B46FF 0%, #8B5CF6 100%);
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+/* ─── View Link ──────────────────────────────────────────────────────────────── */
+.view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.view-link:hover {
+  opacity: 0.75;
+}
+
+/* ─── Dashboard Grid ─────────────────────────────────────────────────────────── */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.grid-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.grid-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Every card inside the grid stretches to full column width */
+.grid-left > .card,
+.grid-right > .card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* ─── Card Header ────────────────────────────────────────────────────────────── */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* ─── Chart Card ─────────────────────────────────────────────────────────────── */
+.chart-card {
+  padding: 20px 24px;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-dot--right {
+  margin-left: 16px;
+}
+
+.chart-tooltip {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+
+.tooltip-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.tooltip-value {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ─── Recent Transactions ────────────────────────────────────────────────────── */
+.tx-card {
+  padding: 20px 24px;
+}
+
+.tx-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tx-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+
+.tx-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.tx-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tx-icon-bg {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tx-icon-food          { color: #F59E0B; }
+.tx-icon-income        { color: var(--success); }
+.tx-icon-transport     { color: #3B82F6; }
+.tx-icon-entertainment { color: #EC4899; }
+.tx-icon-shopping      { color: var(--primary); }
+.tx-icon-health        { color: var(--danger); }
+.tx-icon-housing       { color: #8B5CF6; }
+
+.tx-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tx-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tx-category {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tx-method {
+  background-color: rgba(107, 70, 255, 0.08);
+  color: var(--primary);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.tx-right {
+  text-align: right;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tx-amount {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tx-date {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.text-success { color: var(--success); }
+.text-danger  { color: var(--danger);  }
+.text-muted   { color: var(--text-muted); }
+.text-primary { color: var(--primary); }
+
+/* ─── Top Categories Card ────────────────────────────────────────────────────── */
+.categories-card {
+  padding: 20px 24px;
+}
+
+.pie-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.category-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.category-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.category-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.category-name {
+  color: var(--text-dark);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.category-amount {
+  font-weight: 600;
+  color: var(--text-dark);
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+/* ─── Budget Summary Card ────────────────────────────────────────────────────── */
+.budget-summary-card {
+  padding: 20px 24px;
+}
+
+.budget-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.budget-kpi {
+  background: var(--bg-light);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.kpi-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.kpi-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+
+.budget-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.budget-cat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.budget-cat-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.budget-cat-name {
+  font-weight: 600;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.warn-icon {
+  color: var(--danger);
+  flex-shrink: 0;
+}
+
+.budget-cat-amounts {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mini-bar-bg {
+  width: 100%;
+  height: 5px;
+  background-color: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+/* ─── Pending Splits Card ────────────────────────────────────────────────────── */
+.splits-card {
+  padding: 20px 24px;
+}
+
+.splits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.split-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--bg-light);
+  gap: 12px;
+}
+
+.split-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.split-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.split-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.split-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.split-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.split-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.split-amount {
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.remind-btn {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  background-color: rgba(107, 70, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: 10px;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.remind-btn:hover {
+  background-color: rgba(107, 70, 255, 0.16);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+  .search-bar {
+    width: 220px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .grid-left,
+  .grid-right {
+    width: 100%;
+  }
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+  .header-actions {
+    width: 100%;
+    gap: 10px;
+  }
+  .search-bar {
+    flex: 1;
+    width: auto;
+  }
+  .dashboard-content {
+    padding: 16px 20px 32px;
+    gap: 16px;
+  }
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .spending-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .spending-right {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+  .budget-kpi-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .kpi-value {
+    font-size: 14px;
+  }
+  .dashboard-header {
+    padding: 14px 16px;
+  }
+  .dashboard-content {
+    padding: 14px 16px 28px;
+  }
+}
