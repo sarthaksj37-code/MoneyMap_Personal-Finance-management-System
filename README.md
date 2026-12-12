@@ -1,39 +1,56 @@
 # 💰 MoneyMap – Personal Finance Management System
 
-MoneyMap is a full-stack web application that helps users manage their income, expenses, and monthly budgets through an interactive financial dashboard.
+MoneyMap is a full-stack web application designed to simplify personal financial management. It helps users track their income and expenses, manage monthly budgets, and analyze their spending habits through an interactive dashboard.
 
-## 🚀 Features
-- User Registration and Login
-- Income and Expense Tracking
-- Monthly Budget Management
-- Category-wise Budget Tracking
-- Interactive Financial Dashboard
-- Income vs Expenses Charts
-- Spending Analytics
+Developed collaboratively as part of our Database Management System (DBMS) coursework.
 
-## 🛠️ Tech Stack
-- **Frontend:** React.js, Vite, CSS
-- **Backend:** Node.js, Express.js
-- **Database:** MySQL
-- **Charts:** Recharts
+## 🚀 Key Features
 
-## 👨‍💻 Contributors
+- **User Authentication:** User registration and login.
+- **Income & Expense Tracking:** Manage and monitor daily financial transactions.
+- **Budget Management:** Create and manage monthly budgets.
+- **Category-wise Tracking:** Monitor spending across different categories.
+- **Interactive Dashboard:** Get an overview of personal finances.
+- **Financial Analytics:** Visualize income, expenses, and spending patterns.
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React.js, Vite, CSS |
+| Backend | Node.js, Express.js |
+| Database | MySQL |
+| Charts | Recharts |
+| Tools | Git, GitHub |
+
+## 📸 Application Overview
+
+MoneyMap provides an interactive interface to manage financial activities, track budgets, and visualize spending patterns.
+
+## 👨‍💻 Team Contributions
 
 ### Sarthak Joshi – Frontend Developer
 - Developed the frontend using React.js.
-- Designed UI components and dashboard.
-- Implemented application pages and analytics interfaces.
+- Designed and implemented UI components.
+- Developed dashboard and application pages.
+- Implemented income, expense, and budget interfaces.
+- Worked on financial analytics and data visualization.
 
 ### Shaheed Patvekar – Backend Developer
-- Developed backend using Node.js and Express.js.
-- Integrated MySQL database.
-- Developed REST APIs and authentication.
-- Implemented CRUD operations.
+- Developed backend functionality using Node.js and Express.js.
+- Integrated and managed the MySQL database.
+- Developed REST APIs.
+- Implemented authentication and CRUD operations.
+- Worked on backend logic and frontend-backend integration.
 
-## ⚙️ Setup
+## ⚙️ Installation & Setup
 
-**Frontend:**
+### Prerequisites
+- Node.js
+- npm
+- MySQL
+
+### 1. Clone the Repository
+
 ```bash
-cd Frontend
-npm install
-npm run dev
+git clone YOUR_REPOSITORY_LINK
