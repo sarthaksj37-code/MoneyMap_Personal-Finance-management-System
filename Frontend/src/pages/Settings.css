@@ -308,112 +308,6 @@
   border: 1px solid #FECACA;
 }
 
-/* ─── Theme Selection Area ─────────────────────────────────────────────────── */
-.theme-selection-area {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.theme-group-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-dark);
-}
-
-.theme-options-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.theme-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px;
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  background-color: var(--white);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  user-select: none;
-}
-
-.theme-card:hover {
-  border-color: rgba(107, 70, 255, 0.5);
-  transform: translateY(-1px);
-}
-
-.theme-card.selected {
-  border-color: var(--primary);
-  background-color: rgba(107, 70, 255, 0.04);
-  box-shadow: 0 0 0 1px var(--primary);
-}
-
-.theme-preview-box {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.light-preview {
-  background-color: #FFFBEB;
-  border: 1px solid #FDE68A;
-}
-
-.light-icon {
-  color: #D97706;
-}
-
-.dark-preview {
-  background-color: #1E293B;
-  border: 1px solid #334155;
-}
-
-.dark-icon {
-  color: #38BDF8;
-}
-
-.theme-card-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1;
-}
-
-.theme-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.theme-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-dark);
-}
-
-.theme-check {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background-color: var(--primary);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.theme-description {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
 /* ─── Security Rows ────────────────────────────────────────────────────────── */
 .security-rows-list {
   display: flex;
@@ -674,10 +568,6 @@
   }
   
   .form-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .theme-options-grid {
     grid-template-columns: 1fr;
   }
 }

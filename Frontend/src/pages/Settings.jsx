@@ -3,10 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import {
   User,
   Mail,
-  Check,
   AlertCircle,
   Save,
-  Moon,
   Sun,
   Shield,
   Key,
@@ -134,16 +132,6 @@ const Settings = () => {
   };
 
   // ─── Preferences Handlers ────────────────────────────────────────────────────
-  const handleThemeSelect = (theme) => {
-    setPreferences((prev) => ({ ...prev, theme }));
-    // Immediately apply theme for instant user feedback
-    if (theme === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    } else {
-      document.documentElement.removeAttribute('data-theme');
-    }
-  };
-
   const handlePreferencesSubmit = async (e) => {
     e.preventDefault();
     setPrefsSuccess('');
@@ -316,7 +304,7 @@ const Settings = () => {
               <div>
                 <h2 className="card-heading">Preferences</h2>
                 <p className="card-subheading">
-                  Customize your currency, regional date display, and visual theme.
+                  Customize your currency and regional date display.
                 </p>
               </div>
             </div>
@@ -388,58 +376,6 @@ const Settings = () => {
                   <span className="field-hint">
                     Preferred format for transaction timestamps and analytics charts.
                   </span>
-                </div>
-              </div>
-
-              {/* C. Theme */}
-              <div className="theme-selection-area">
-                <label className="theme-group-label">Theme</label>
-                <div className="theme-options-grid">
-                  <div
-                    className={`theme-card ${preferences.theme === 'light' ? 'selected' : ''}`}
-                    onClick={() => handleThemeSelect('light')}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => e.key === 'Enter' && handleThemeSelect('light')}
-                  >
-                    <div className="theme-preview-box light-preview">
-                      <Sun size={24} className="theme-icon light-icon" />
-                    </div>
-                    <div className="theme-card-info">
-                      <div className="theme-title-row">
-                        <span className="theme-name">Light</span>
-                        {preferences.theme === 'light' && (
-                          <span className="theme-check">
-                            <Check size={14} />
-                          </span>
-                        )}
-                      </div>
-                      <span className="theme-description">Clean, crisp, high-clarity interface</span>
-                    </div>
-                  </div>
-
-                  <div
-                    className={`theme-card ${preferences.theme === 'dark' ? 'selected' : ''}`}
-                    onClick={() => handleThemeSelect('dark')}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => e.key === 'Enter' && handleThemeSelect('dark')}
-                  >
-                    <div className="theme-preview-box dark-preview">
-                      <Moon size={24} className="theme-icon dark-icon" />
-                    </div>
-                    <div className="theme-card-info">
-                      <div className="theme-title-row">
-                        <span className="theme-name">Dark</span>
-                        {preferences.theme === 'dark' && (
-                          <span className="theme-check">
-                            <Check size={14} />
-                          </span>
-                        )}
-                      </div>
-                      <span className="theme-description">Comfortable contrast for low-light use</span>
-                    </div>
-                  </div>
                 </div>
               </div>
 

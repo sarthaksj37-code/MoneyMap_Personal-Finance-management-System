@@ -19,7 +19,6 @@ const PREFS_STORAGE_KEY = 'moneymap_user_preferences';
 export const DEFAULT_PREFERENCES = {
   currency: 'INR',
   dateFormat: 'DD/MM/YYYY',
-  theme: 'light',
 };
 
 /**
@@ -94,7 +93,7 @@ export const updateUserProfile = async (updates) => {
 };
 
 /**
- * Retrieves user preferences (currency, date format, theme).
+ * Retrieves user preferences (currency, date format).
  * 
  * @returns {Promise<typeof DEFAULT_PREFERENCES>}
  */
@@ -102,7 +101,8 @@ export const getUserPreferences = async () => {
   try {
     const raw = localStorage.getItem(PREFS_STORAGE_KEY);
     if (raw) {
-      return Promise.resolve({ ...DEFAULT_PREFERENCES, ...JSON.parse(raw) });
+      const { theme: _ignoredTheme, ...storedPrefs } = JSON.parse(raw);
+      return Promise.resolve({ ...DEFAULT_PREFERENCES, ...storedPrefs });
     }
   } catch (err) {
     console.warn('Failed to read user preferences from localStorage:', err);
@@ -119,16 +119,12 @@ export const getUserPreferences = async () => {
 export const updateUserPreferences = async (newPrefs) => {
   try {
     const current = await getUserPreferences();
-    const updated = { ...current, ...newPrefs };
+    const { theme: _ignoredTheme, ...cleanNewPrefs } = newPrefs || {};
+    const updated = { ...current, ...cleanNewPrefs };
     localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(updated));
 
-    // Apply theme to document element
     if (typeof document !== 'undefined') {
-      if (updated.theme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      } else {
-        document.documentElement.removeAttribute('data-theme');
-      }
+      document.documentElement.removeAttribute('data-theme');
     }
 
     if (typeof window !== 'undefined') {
@@ -140,7 +136,8 @@ export const updateUserPreferences = async (newPrefs) => {
     return Promise.resolve(updated);
   } catch (err) {
     console.warn('Failed to save user preferences:', err);
-    return Promise.resolve({ ...DEFAULT_PREFERENCES, ...newPrefs });
+    const { theme: _ignoredTheme, ...cleanNewPrefs } = newPrefs || {};
+    return Promise.resolve({ ...DEFAULT_PREFERENCES, ...cleanNewPrefs });
   }
 };
 

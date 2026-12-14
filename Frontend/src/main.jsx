@@ -3,18 +3,8 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-// Initialize saved theme on startup
-try {
-  const rawPrefs = localStorage.getItem('moneymap_user_preferences');
-  if (rawPrefs) {
-    const parsed = JSON.parse(rawPrefs);
-    if (parsed.theme === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-  }
-} catch (e) {
-  console.warn('Failed to initialize theme:', e);
-}
+// Light Mode is permanently active for v1 release
+document.documentElement.removeAttribute('data-theme');
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
